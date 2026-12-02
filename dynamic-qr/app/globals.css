@@ -1,0 +1,49 @@
+:root {
+  --bg: #eef1f5;
+  --ink: #14213d;
+  --muted: #5b6785;
+  --line: #cfd6e4;
+  --panel: #ffffff;
+  --accent: #2f4bff;
+  --danger: #c62828;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.5;
+}
+main { max-width: 960px; margin: 0 auto; padding: 32px 20px 64px; }
+h1 { font-size: 2rem; margin: 0 0 4px; letter-spacing: -0.02em; }
+.sub { color: var(--muted); margin: 0 0 28px; }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 20px; }
+.create { display: grid; gap: 12px; grid-template-columns: 1fr 2fr auto; align-items: end; margin-bottom: 28px; }
+label { display: grid; gap: 6px; font-size: .85rem; color: var(--muted); }
+input {
+  font: inherit; padding: 10px 12px; border: 1px solid var(--line);
+  border-radius: 6px; background: #fff; color: var(--ink); width: 100%;
+}
+input:focus-visible, button:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+button {
+  font: inherit; cursor: pointer; border-radius: 6px; padding: 10px 16px;
+  border: 1px solid var(--ink); background: var(--ink); color: #fff;
+}
+button.ghost { background: transparent; color: var(--ink); border-color: var(--line); }
+button.danger { background: transparent; color: var(--danger); border-color: var(--line); }
+button:disabled { opacity: .5; cursor: default; }
+.err { color: var(--danger); margin: -16px 0 20px; }
+.list { display: grid; gap: 14px; }
+.item { display: grid; grid-template-columns: 148px 1fr; gap: 20px; }
+.item img { width: 148px; height: 148px; border: 1px solid var(--line); border-radius: 6px; }
+.item h2 { margin: 0 0 2px; font-size: 1.1rem; }
+.short { font-size: .85rem; color: var(--muted); word-break: break-all; margin-bottom: 10px; }
+.edit { display: flex; gap: 8px; margin-bottom: 10px; }
+.row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.scans { margin-left: auto; font-size: .85rem; color: var(--muted); }
+.empty { color: var(--muted); text-align: center; padding: 40px 0; }
+@media (max-width: 700px) {
+  .create { grid-template-columns: 1fr; }
+  .item { grid-template-columns: 1fr; }
+}
