@@ -30,7 +30,7 @@ function Card({ item, origin, onChanged, onDeleted }) {
   }
 
   async function remove() {
-    if (!confirm("Ye QR delete kar dun? Chhapa hua QR kaam karna band kar dega.")) return;
+    if (!confirm("Delete.")) return;
     await fetch(`/api/qr/${item.code}`, { method: "DELETE" });
     onDeleted(item.code);
   }
@@ -94,7 +94,7 @@ export default function Home() {
   return (
     <main>
       <h1>Dynamic QR</h1>
-      <p className="sub">QR ek baar banao, link jab chaho badal do. QR dobara print nahi karna parega.</p>
+      <p className="sub">Create a dynamic qr code.</p>
 
       <form className="panel create" onSubmit={create}>
         <label>Naam
@@ -103,7 +103,7 @@ export default function Home() {
         <label>Redirect link
           <input value={url} onChange={(e) => setUrl(e.target.value)} placeholder="https://example.com" required />
         </label>
-        <button disabled={busy}>{busy ? "Ban raha hai..." : "QR banao"}</button>
+        <button disabled={busy}>{busy ? "Qr is in process..." : "create Qr"}</button>
       </form>
       {error && <p className="err">{error}</p>}
 
@@ -117,7 +117,7 @@ export default function Home() {
             onDeleted={(c) => setItems((p) => p.filter((x) => x.code !== c))}
           />
         ))}
-        {items.length === 0 && <div className="empty">Abhi koi QR nahi hai. Upar se pehla bana lo.</div>}
+        {items.length === 0 && <div className="empty">QR is empty.</div>}
       </div>
     </main>
   );
